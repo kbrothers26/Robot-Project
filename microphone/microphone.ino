@@ -1,10 +1,14 @@
 const int sampleWindow = 50;  // Sample window width in mS (50 mS = 20Hz)
 int const AMP_PIN = A4;       // Preamp output pin connected to A0
 int sample;
+const int Light = D3;
+const int button = A7;
 
 void setup()
 {
   Serial.begin(115200);
+  pinMode(Light,OUTPUT);
+  pinMode(button,INPUT);
 }
 
 void loop()
@@ -33,6 +37,19 @@ void loop()
   }
   peakToPeak = signalMax - signalMin;  // max - min = peak-peak amplitude
   Serial.println(peakToPeak);
-  //double volts = (peakToPeak * 5.0) / 1024;  // convert to volts
-  //Serial.println(volts);
+
+  int buttread = analogRead(button);
+ 
+ if(peakToPeak>=1020)
+ {
+    digitalWrite(Light,HIGH);
+ }
+ else if(buttread==0)
+ {
+    digitalWrite(Light,HIGH);
+ }
+ else
+ {
+  digitalWrite(Light,LOW);
+ }
 }
