@@ -17,16 +17,16 @@ void loop() {
     Serial.println("TURN");
     Serial.println(edgeSensorVal);
     analogWrite(Wheel1pin1, LOW);
-    analogWrite(Wheel1pin2, 150);
+    analogWrite(Wheel1pin2, 120);
     analogWrite(Wheel2pin1, LOW);
-    analogWrite(Wheel2pin2, 90);
+    analogWrite(Wheel2pin2, 50);
     delay(10);
   }
   else{
     Serial.println("STRAIGHT");
     Serial.println(edgeSensorVal);
     analogWrite(Wheel1pin1, LOW);
-    analogWrite(Wheel1pin2, 115);
+    analogWrite(Wheel1pin2, 85);
     analogWrite(Wheel2pin1, LOW);
     analogWrite(Wheel2pin2, 140);
     delay(10);
