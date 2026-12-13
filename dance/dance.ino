@@ -9,21 +9,30 @@ void setup() {
   pinMode(Wheel2pin1, OUTPUT);
   pinMode(Wheel2pin2, OUTPUT);
   Serial.begin(9600);
+
+  analogWrite(Wheel1pin1, 0);
+  analogWrite(Wheel1pin2, 100);
+  analogWrite(Wheel2pin1, 0);
+  analogWrite(Wheel2pin2, 0);
+
+  delay(4500);
+
+  analogWrite(Wheel1pin1, 0);
+  analogWrite(Wheel1pin2, 0);
+  analogWrite(Wheel2pin1, 0);
+  analogWrite(Wheel2pin2, 125);
+
+  delay(4500);
+
+  analogWrite(Wheel1pin1, 0);
+  analogWrite(Wheel1pin2, 0);
+  analogWrite(Wheel2pin1, 0);
+  analogWrite(Wheel2pin2, 0);
+  
 }
 
 void loop() {
-  spintime = mills()
-  if (spintime < 3000){
-    analogWrite(Wheel1pin1, LOW);
-    analogWrite(Wheel1pin2, 150);
-    analogWrite(Wheel2pin1, LOW);
-    analogWrite(Wheel2pin2, LOW);
-  } 
-  if (spintime > 3000 && spintime < 6000){
-    analogWrite(Wheel1pin1, LOW);
-    analogWrite(Wheel1pin2, LOW);
-    analogWrite(Wheel2pin1, LOW);
-    analogWrite(Wheel2pin2, 150);
-  }
+
+  
 
 }
