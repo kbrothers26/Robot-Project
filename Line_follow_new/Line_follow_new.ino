@@ -3,8 +3,8 @@
 #define Wheel1pin1 A0
 #define Wheel1pin2 A1
 #define Wheel2pin1 A3
-#define Wheel2pin2 A6
-
+#define Wheel2pin2 A2
+ 
 
 void setup() {
 
@@ -26,7 +26,7 @@ void loop() {
       Serial.println("LEFT");
       Serial.println(distanceValLeft);
       Serial.println(distanceValRight);
-      analogWrite(Wheel1pin1, 90);
+      analogWrite(Wheel1pin1, 70);
       analogWrite(Wheel1pin2, LOW);
       analogWrite(Wheel2pin1, LOW);
       analogWrite(Wheel2pin2, 105);
@@ -51,7 +51,7 @@ void loop() {
       analogWrite(Wheel1pin1, LOW);
       analogWrite(Wheel1pin2, 95);
       analogWrite(Wheel2pin1, LOW);
-      analogWrite(Wheel2pin2, 100);
+      analogWrite(Wheel2pin2, 110);
       delay(5);
     }
     delay(5);
