@@ -1,5 +1,4 @@
-
-#define leftDistanceSensor D2
+#define leftDistanceSensor D8
 #define rightDistanceSensor D4
 #define Wheel1pin1 A0
 #define Wheel1pin2 A1
@@ -22,27 +21,27 @@ void loop() {
   int distanceValRight = (analogRead(rightDistanceSensor));
  
   
-    if (distanceValLeft == 4095 && distanceValRight < 4095 ) 
+    if (distanceValLeft == 4095 && distanceValRight < 4095) 
     {
       Serial.println("LEFT");
       Serial.println(distanceValLeft);
       Serial.println(distanceValRight);
-     analogWrite(Wheel1pin1, LOW);
-     analogWrite(Wheel1pin2, 35);
-     analogWrite(Wheel2pin1, LOW);
-     analogWrite(Wheel2pin2, 85);
-     delay(10);
+      analogWrite(Wheel1pin1, 90);
+      analogWrite(Wheel1pin2, LOW);
+      analogWrite(Wheel2pin1, LOW);
+      analogWrite(Wheel2pin2, 105);
+      delay(5);
     }
-    else if (distanceValRight == 4095 && distanceValLeft < 4095) //|| distanceValRight && distanceValLeft < 4095)
+    else if (distanceValRight == 4095 && distanceValLeft < 4095)
     {
       Serial.println("RIGHT");
       Serial.println(distanceValLeft);
       Serial.println(distanceValRight);
       analogWrite(Wheel1pin1, LOW);
-      analogWrite(Wheel1pin2, 90);
-      analogWrite(Wheel2pin1, LOW); 
-      analogWrite(Wheel2pin2, 35);
-      delay(10);
+      analogWrite(Wheel1pin2, 95);
+      analogWrite(Wheel2pin1, 80); 
+      analogWrite(Wheel2pin2, LOW);
+      delay(5);
     }
     else
     {
@@ -50,10 +49,10 @@ void loop() {
       Serial.println(distanceValLeft);
       Serial.println(distanceValRight);
       analogWrite(Wheel1pin1, LOW);
-      analogWrite(Wheel1pin2, 85);
+      analogWrite(Wheel1pin2, 95);
       analogWrite(Wheel2pin1, LOW);
-      analogWrite(Wheel2pin2, 95);
-      delay(10);
+      analogWrite(Wheel2pin2, 100);
+      delay(5);
     }
     delay(5);
   
