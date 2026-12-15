@@ -24,8 +24,8 @@ void loop() {
   if(buttread == LOW){
     latchbutt = true;
   }
-  if(latchbutt == true){
-    if (distanceValLeft == 4095 && distanceValRight < 4095) 
+  if(latchbutt == true){        // the robot will start when the button is pressed 
+    if (distanceValLeft == 4095 && distanceValRight < 4095) // if the left distance sensor hits the tape the robot will correct and turn left 
     {
       Serial.println("LEFT");
       Serial.println(distanceValLeft);
@@ -36,7 +36,7 @@ void loop() {
       analogWrite(Wheel2pin2, 105);
       delay(5);
     }
-    else if (distanceValRight == 4095 && distanceValLeft < 4095)
+    else if (distanceValRight == 4095 && distanceValLeft < 4095) // if the right distance sensor hits the tape the robot will correct and turn right 
     {
       Serial.println("RIGHT");
       Serial.println(distanceValLeft);
@@ -47,7 +47,7 @@ void loop() {
       analogWrite(Wheel2pin2, LOW);
       delay(5);
     }
-    else
+    else  // if both distance sensors are off the tape or on the tape the robot will go straight
     {
       Serial.println("STRAIGHT");
       Serial.println(distanceValLeft);
