@@ -4,14 +4,15 @@
 #define Wheel1pin2 A1
 #define Wheel2pin1 A3
 #define Wheel2pin2 A2
- 
-
+const int button = D11;
+bool latchbutt = false;
 void setup() {
 
   pinMode(Wheel1pin1, OUTPUT);
   pinMode(Wheel1pin2, OUTPUT);
   pinMode(Wheel2pin1, OUTPUT);
   pinMode(Wheel2pin2, OUTPUT);
+  pinMode(button, INPUT_PULLUP);
 
   Serial.begin(9600); 
   }
@@ -19,8 +20,11 @@ void setup() {
 void loop() {
   int distanceValLeft = (analogRead(leftDistanceSensor));
   int distanceValRight = (analogRead(rightDistanceSensor));
- 
-  
+  int buttread = digitalRead(button);
+  if(buttread == LOW){
+    latchbutt = true;
+  }
+  if(latchbutt == true){
     if (distanceValLeft == 4095 && distanceValRight < 4095) 
     {
       Serial.println("LEFT");
@@ -55,5 +59,5 @@ void loop() {
       delay(5);
     }
     delay(5);
-  
+  }
 }
