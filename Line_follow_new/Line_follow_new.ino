@@ -4,14 +4,15 @@
 #define Wheel1pin2 A1
 #define Wheel2pin1 A3
 #define Wheel2pin2 A2
- 
-
+const int button = D11;
+bool latchbutt = false;
 void setup() {
 
   pinMode(Wheel1pin1, OUTPUT);
   pinMode(Wheel1pin2, OUTPUT);
   pinMode(Wheel2pin1, OUTPUT);
   pinMode(Wheel2pin2, OUTPUT);
+  pinMode(button, INPUT_PULLUP);
 
   Serial.begin(9600); 
   }
@@ -19,9 +20,12 @@ void setup() {
 void loop() {
   int distanceValLeft = (analogRead(leftDistanceSensor));
   int distanceValRight = (analogRead(rightDistanceSensor));
- 
-  
-    if (distanceValLeft == 4095 && distanceValRight < 4095) 
+  int buttread = digitalRead(button);
+  if(buttread == LOW){
+    latchbutt = true;
+  }
+  if(latchbutt == true){        // the robot will start when the button is pressed 
+    if (distanceValLeft == 4095 && distanceValRight < 4095) // if the left distance sensor hits the tape the robot will correct and turn left 
     {
       Serial.println("LEFT");
       Serial.println(distanceValLeft);
@@ -32,7 +36,7 @@ void loop() {
       analogWrite(Wheel2pin2, 105);
       delay(5);
     }
-    else if (distanceValRight == 4095 && distanceValLeft < 4095)
+    else if (distanceValRight == 4095 && distanceValLeft < 4095) // if the right distance sensor hits the tape the robot will correct and turn right 
     {
       Serial.println("RIGHT");
       Serial.println(distanceValLeft);
@@ -43,7 +47,7 @@ void loop() {
       analogWrite(Wheel2pin2, LOW);
       delay(5);
     }
-    else
+    else  // if both distance sensors are off the tape or on the tape the robot will go straight
     {
       Serial.println("STRAIGHT");
       Serial.println(distanceValLeft);
@@ -55,5 +59,5 @@ void loop() {
       delay(5);
     }
     delay(5);
-  
+  }
 }
