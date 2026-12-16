@@ -12,17 +12,13 @@ void setup() {
 
 void loop() {
   // put your main code here, to run repeatedly:
-  reading = digitalRead(mag);
+  reading = digitalRead(mag); 
   Serial.println(reading);
   
-  if(reading==0)
-  {
-    count++;
-  }
   Serial.print("Count: ");
   Serial.println(count);
 
- if(count==1)
+ if(count==1) //testing magnet counting with hall effect sensor, if it sees the magnet, count will go up and turn ona light
  {
   digitalWrite(li,HIGH);
  }
