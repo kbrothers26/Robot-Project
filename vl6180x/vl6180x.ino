@@ -5,7 +5,7 @@
 #include <Wire.h>
 #include "Adafruit_VL6180X.h"
 
-Adafruit_VL6180X vl = Adafruit_VL6180X();
+Adafruit_VL6180X vl = Adafruit_VL6180X(); 
 
 void setup() {
   Serial.begin(115200);
@@ -18,7 +18,7 @@ void setup() {
     delay(1);
   }
   
-  Serial.println("Adafruit VL6180x test!");
+  Serial.println("Adafruit VL6180x test!"); //built in function from libary to find the sensor
   if (! vl.begin()) {
     Serial.println("Failed to find sensor");
     while (1);
@@ -30,16 +30,16 @@ void loop() {
   float lux = vl.readLux(VL6180X_ALS_GAIN_5);
 
   
-  uint8_t range = vl.readRange();
+  uint8_t range = vl.readRange(); //reading the distnace range from the sensor
   uint8_t status = vl.readRangeStatus();
 
   if (status == VL6180X_ERROR_NONE) {
     Serial.print("Range: "); Serial.println(range);
   }
 
-  if(range<=200)
+  if(range<=200) // when the sensor could see something from it, the robot will move straight continously
   {
-    Serial.println("STRAIGHT");
+    Serial.println("STRAIGHT"); 
     
     analogWrite(Wheel1pin1, LOW);
     analogWrite(Wheel1pin2, 140);
@@ -56,8 +56,8 @@ void loop() {
   else if (status == VL6180X_ERROR_ECEFAIL) {
     Serial.println("ECE failure");
   }
-  else if (status == VL6180X_ERROR_NOCONVERGE) {
-    Serial.println("No convergence");
+  else if (status == VL6180X_ERROR_NOCONVERGE) { //when the "No convergence" error comes out of the sensor, this is where the robot will turn 90 degrees to go through the hidden door
+    Serial.println("No convergence");  //other errors just leave the robot unmoving
    Serial.println("RIGHT");
       
     analogWrite(Wheel1pin1, LOW);
