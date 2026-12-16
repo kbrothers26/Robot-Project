@@ -1,24 +1,4 @@
-/*
 
-	Example of use of the FFT library to compute FFT for a signal sampled through the ADC.
-  
-  Copyright (C) 2018 Enrique Condés and Ragnar Ranøyen Homb
-  Copyright (C) 2020 Bim Overbohm (template, speed improvements)
-
-	This program is free software: you can redistribute it and/or modify
-	it under the terms of the GNU General Public License as published by
-	the Free Software Foundation, either version 3 of the License, or
-	(at your option) any later version.
-
-	This program is distributed in the hope that it will be useful,
-	but WITHOUT ANY WARRANTY; without even the implied warranty of
-	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-	GNU General Public License for more details.
-
-	You should have received a copy of the GNU General Public License
-	along with this program.  If not, see <http://www.gnu.org/licenses/>.
-
-*/
 
 #include "arduinoFFT.h"
 
@@ -27,8 +7,8 @@ These values can be changed in order to evaluate the functions
 */
 #define CHANNEL A7
 #define light D9
-const uint16_t samples = 256; //This value MUST ALWAYS be a power of 2
-const double samplingFrequency = 16000; //Hz, must be less than 10000 due to ADC
+const uint16_t samples = 256; 
+const double samplingFrequency = 16000; 
 unsigned int sampling_period_us;
 unsigned long microseconds;
 
@@ -83,7 +63,7 @@ void loop()
   Serial.println(x);
 
   // DETECT TARGET FREQUENCY
-  if (x >= 5000 && x <= 5600)
+  if (x >= 5000 && x <= 5600) // when the frequency from the sound is found, it will activate the Arduino functionality
   {
     activateFunction();
   }
@@ -95,7 +75,7 @@ void loop()
 
 void activateFunction()
 {
-    Serial.println("4482 Hz DETECTED!");
+    Serial.println("DETECTED!");
     digitalWrite(light,HIGH);
-    // Your Arduino functionality here
+    // Arduino functionality here
 }
