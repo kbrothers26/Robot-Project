@@ -17,21 +17,21 @@ void setup() {
 void loop() {
   int edgeSensorVal = (analogRead(edgeSensor));
   int buttread = digitalRead(button);
-  if(buttread == LOW){
+  if(buttread == LOW){  // onece the button is pressed latchbutt will go true
     latchbutt = true;
   }
-  if(latchbutt == true){
-  if(edgeSensorVal == 4095){
+  if(latchbutt == true){   // once latcbutt goes ture the edge dection will start to work
+  if(edgeSensorVal == 4095){  //if the robot senses the edge, which is on the left, it will turn right
     Serial.println("TURN");
     Serial.println(edgeSensorVal);
     analogWrite(Wheel1pin1, LOW);
-    analogWrite(Wheel1pin2, 120);
+    analogWrite(Wheel1pin2, 120);  
     analogWrite(Wheel2pin1, LOW);
     analogWrite(Wheel2pin2, 50);
     delay(5);
   }
   else{
-    Serial.println("STRAIGHT");
+    Serial.println("STRAIGHT");   // if the robot detects the board it will drift slightly to the left to aviod going off the right side
     Serial.println(edgeSensorVal);
     analogWrite(Wheel1pin1, LOW);
     analogWrite(Wheel1pin2, 85);
